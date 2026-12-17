@@ -1,0 +1,42 @@
+{
+ "voice": "elevenlabs:cgSgspJ2msm6clMCkdW9:eleven_v3",
+ "rate": "1.1",
+ "pitch": "",
+ "scenes": [
+  {
+   "id": 15,
+   "first": 0,
+   "lastEnd": 2
+  }
+ ],
+ "words": [
+  {
+   "w": "Амир",
+   "t": 0,
+   "d": 0.4,
+   "scene": 15,
+   "color": null
+  },
+  {
+   "w": "открывай",
+   "t": 0.52,
+   "d": 0.6799999999999999,
+   "scene": 15,
+   "color": null
+  },
+  {
+   "w": "Это",
+   "t": 1.45,
+   "d": 0.15000000000000013,
+   "scene": 15,
+   "color": null
+  },
+  {
+   "w": "я",
+   "t": 1.8,
+   "d": 0.19999999999999996,
+   "scene": 15,
+   "color": "yellow"
+  }
+ ]
+}

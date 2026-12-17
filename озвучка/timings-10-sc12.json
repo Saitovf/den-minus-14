@@ -1,0 +1,56 @@
+{
+ "voice": "elevenlabs:cgSgspJ2msm6clMCkdW9:eleven_v3",
+ "rate": "1.1",
+ "pitch": "",
+ "scenes": [
+  {
+   "id": 12,
+   "first": 0,
+   "lastEnd": 2.72
+  }
+ ],
+ "words": [
+  {
+   "w": "Проверка",
+   "t": 0,
+   "d": 0.4,
+   "scene": 12,
+   "color": null
+  },
+  {
+   "w": "связи",
+   "t": 0.48,
+   "d": 0.4,
+   "scene": 12,
+   "color": null
+  },
+  {
+   "w": "Амир",
+   "t": 1.3,
+   "d": 0.3799999999999999,
+   "scene": 12,
+   "color": null
+  },
+  {
+   "w": "ты",
+   "t": 1.893,
+   "d": 0.10699999999999998,
+   "scene": 12,
+   "color": null
+  },
+  {
+   "w": "меня",
+   "t": 2.032,
+   "d": 0.1280000000000001,
+   "scene": 12,
+   "color": null
+  },
+  {
+   "w": "слышишь",
+   "t": 2.24,
+   "d": 0.48,
+   "scene": 12,
+   "color": "yellow"
+  }
+ ]
+}

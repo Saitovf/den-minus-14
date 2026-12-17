@@ -1,0 +1,42 @@
+{
+ "cans_rattle": {
+  "id": "a882be3d-4d6b-4ffc-b22a-e515d546c6d4",
+  "title": "rattling of cans.wav",
+  "creator": "jpjurilla",
+  "license": "cc0",
+  "version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://freesound.org/people/jpjurilla/sounds/562407",
+  "source": "freesound"
+ },
+ "flashlight_click": {
+  "id": "99bec34a-9dc5-47d0-aba7-2ff7e5c4a81b",
+  "title": "Flashlight Switch",
+  "creator": "Kinoton",
+  "license": "cc0",
+  "version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://freesound.org/people/Kinoton/sounds/352092",
+  "source": "freesound"
+ },
+ "bush_rustle": {
+  "id": "087bd326-f99c-4e0b-ac47-0b88138d03af",
+  "title": "bushmovement.wav",
+  "creator": "j1987",
+  "license": "cc0",
+  "version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://freesound.org/people/j1987/sounds/106114",
+  "source": "freesound"
+ },
+ "keys_jangle": {
+  "id": "12204c01-3456-4346-8338-23493ef2e22f",
+  "title": "Sound of moving keys",
+  "creator": "ScouseMouseJB",
+  "license": "by",
+  "version": "4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://freesound.org/people/ScouseMouseJB/sounds/329049",
+  "source": "freesound"
+ }
+}

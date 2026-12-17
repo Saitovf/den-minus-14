@@ -1,0 +1,42 @@
+{
+ "voice": "elevenlabs:cgSgspJ2msm6clMCkdW9:eleven_v3",
+ "rate": "1.1",
+ "pitch": "",
+ "scenes": [
+  {
+   "id": 13,
+   "first": 0,
+   "lastEnd": 2.72
+  }
+ ],
+ "words": [
+  {
+   "w": "Мама",
+   "t": 0,
+   "d": 0.64,
+   "scene": 13,
+   "color": null
+  },
+  {
+   "w": "не",
+   "t": 1.387,
+   "d": 0.373,
+   "scene": 13,
+   "color": null
+  },
+  {
+   "w": "берёт",
+   "t": 1.8,
+   "d": 0.3600000000000001,
+   "scene": 13,
+   "color": null
+  },
+  {
+   "w": "трубку",
+   "t": 2.224,
+   "d": 0.496,
+   "scene": 13,
+   "color": "yellow"
+  }
+ ]
+}

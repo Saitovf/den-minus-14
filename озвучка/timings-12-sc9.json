@@ -1,0 +1,56 @@
+{
+ "voice": "elevenlabs:cgSgspJ2msm6clMCkdW9:eleven_v3",
+ "rate": "1.1",
+ "pitch": "",
+ "scenes": [
+  {
+   "id": 9,
+   "first": 0,
+   "lastEnd": 2.32
+  }
+ ],
+ "words": [
+  {
+   "w": "Амир",
+   "t": 0,
+   "d": 0.32,
+   "scene": 9,
+   "color": null
+  },
+  {
+   "w": "Ключи",
+   "t": 0.6,
+   "d": 0.6,
+   "scene": 9,
+   "color": null
+  },
+  {
+   "w": "у",
+   "t": 1.4,
+   "d": 0.040000000000000036,
+   "scene": 9,
+   "color": null
+  },
+  {
+   "w": "него",
+   "t": 1.488,
+   "d": 0.19199999999999995,
+   "scene": 9,
+   "color": null
+  },
+  {
+   "w": "на",
+   "t": 1.707,
+   "d": 0.052999999999999936,
+   "scene": 9,
+   "color": null
+  },
+  {
+   "w": "поясе",
+   "t": 1.84,
+   "d": 0.47999999999999976,
+   "scene": 9,
+   "color": "yellow"
+  }
+ ]
+}

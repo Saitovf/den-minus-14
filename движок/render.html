@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ДЕНЬ МИНУС 14 — рендер</title>
+<style>
+ body{margin:0;background:#111;color:#ddd;font:14px Segoe UI,Arial;display:flex;gap:16px;padding:12px}
+ canvas{height:calc(100vh - 24px);aspect-ratio:9/16;background:#000}
+ #ui{display:flex;flex-direction:column;gap:8px;min-width:220px}
+ button{font-size:16px;padding:10px;cursor:pointer}
+ input{width:100%}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <button id="offline">⚡ СОБРАТЬ ПОКАДРОВО (без подвисаний)</button>
+  <button id="rec">● ЗАПИСАТЬ ВИДЕО</button>
+  <button id="play">▶ Предпросмотр со звуком</button>
+  <label>Кадр: <span id="tl">0</span> с<input id="scrub" type="range" min="0" max="100" step="0.05" value="0"></label>
+  <div id="status">Загрузка…</div>
+</div>
+<script src="/lib/mp4-muxer.js"></script>
+<script src="scenes.js"></script>
+<script src="scenes2.js"></script>
+<script src="scenes3.js"></script>
+<script src="scenes4.js"></script>
+<script src="scenes5.js"></script>
+<script src="scenes6.js"></script>
+<script src="scenes7.js"></script>
+<script src="scenes8.js"></script>
+<script src="scenes9.js"></script>
+<script src="scenes10.js"></script>
+<script src="scenes11.js"></script>
+<script src="scenes12.js"></script>
+<script src="scenes13.js"></script>
+<script src="scenes14.js"></script>
+<script src="scenes14a.js"></script>
+<script src="scenes14b.js"></script>
+<script src="atmo.js"></script>
+<script src="teaser.js"></script>
+<script src="main.js"></script>
+</body></html>

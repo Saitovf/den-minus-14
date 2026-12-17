@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@dicebear/avataaars": "^9.4.2",
+    "@dicebear/core": "^9.4.3",
+    "mp4-muxer": "^5.2.2",
+    "msedge-tts": "^2.1.1"
+  }
+}

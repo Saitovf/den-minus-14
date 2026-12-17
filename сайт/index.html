@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сериал за 30 дней — курс анимационного сериала с ИИ</title>
+<meta name="description" content="Курс за 30 дней: как сделать свой анимационный сериал с ИИ на примере «ДЕНЬ МИНУС 14». Сценарий, рисунок кодом, озвучка без акцента, сборка видео.">
+<meta property="og:title" content="Сериал за 30 дней">
+<meta property="og:description" content="Сними свой анимационный сериал с ИИ за 30 дней — на примере «ДЕНЬ МИНУС 14».">
+<meta property="og:image" content="img/horde.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1236'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ffd95c'%3E30%3C/text%3E%3C/svg%3E"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+/* Layout: colour-block bands like cereal-box flavours — each course week is its own colour; chunky rounded display type, sticker badges, tilted phone screens with real frames. Single bright look by choice. */
+:root {
+  color-scheme: light;
+  --ink: #1f1236;
+  --paper: #fff7ec;
+  --pink: #ff8fb8;
+  --lilac: #b9a4ff;
+  --butter: #ffd95c;
+  --mint: #7fe0b5;
+  --sky: #86c8ff;
+  --tomato: #ff5a3c;
+  --ink-soft: #4b3b66;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --r: 28px;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--body); overflow-x: hidden; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+.btn { display: inline-flex; align-items: center; gap: .5em; font: 700 1.05rem var(--display); text-decoration: none; padding: 1em 1.6em; border-radius: 999px; background: var(--ink); color: var(--paper); border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--tomato); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--tomato); }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--tomato); outline-offset: 4px; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ticker */
+.ticker { background: var(--ink); color: var(--butter); overflow: hidden; white-space: nowrap; font: 700 .85rem var(--display); letter-spacing: .08em; padding-block: .7em; }
+.ticker span { display: inline-block; padding-right: 2em; animation: run 28s linear infinite; }
+@keyframes run { to { transform: translateX(-100%); } }
+
+/* nav */
+nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; gap: 1rem; }
+.logo { font: 900 1.25rem var(--display); text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+.logo i { font-style: normal; background: var(--tomato); color: var(--paper); border-radius: 12px; padding: .15em .45em; transform: rotate(-6deg); display: inline-block; }
+nav .links { display: flex; gap: 1.4rem; font-weight: 500; }
+nav .links a { text-decoration: none; }
+nav .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding-block: 2rem 4rem; }
+.hero h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 900; }
+.hero h1 em { font-style: normal; color: var(--tomato); }
+.hero h1 .hl { background: var(--butter); border-radius: 18px; padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero .lead { font-size: 1.2rem; max-width: 34ch; margin-top: 1.4rem; color: var(--ink-soft); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+.chip { border: 2.5px solid var(--ink); border-radius: 999px; padding: .4em 1em; font-weight: 700; background: var(--paper); }
+.chip b { font-family: var(--display); }
+
+.stage { position: relative; min-height: 560px; }
+.phone { position: absolute; width: 230px; aspect-ratio: 9/16; border-radius: 30px; border: 8px solid var(--ink); background: var(--ink); overflow: hidden; box-shadow: 10px 12px 0 rgba(31,18,54,.18); max-width: 100%; }
+.phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone.p1 { left: 4%; top: 60px; transform: rotate(-8deg); }
+.phone.p2 { left: 32%; top: 0; transform: rotate(3deg); z-index: 2; width: 260px; }
+.phone.p3 { right: 0; top: 90px; transform: rotate(10deg); }
+.phone.p2 img { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.phone.p2 img.on { opacity: 1; }
+.sticker { position: absolute; z-index: 3; font: 900 .9rem/1.1 var(--display); text-align: center; display: grid; place-items: center; border-radius: 50%; width: 120px; height: 120px; padding: 12px; border: 3px solid var(--ink); }
+.sticker.s1 { background: var(--mint); left: 0; bottom: 10px; transform: rotate(-12deg); }
+.sticker.s2 { background: var(--pink); right: 6%; top: -10px; transform: rotate(14deg); width: 104px; height: 104px; }
+@media (prefers-reduced-motion: no-preference) { .sticker.s1 { animation: wob 4s ease-in-out infinite; } }
+@keyframes wob { 50% { transform: rotate(-4deg) scale(1.05); } }
+
+.wave { display: block; width: 100%; height: 60px; }
+
+/* reel */
+.reel { background: var(--lilac); padding-block: 4rem; overflow: hidden; }
+.reel .wrap > p { max-width: 52ch; margin-top: 1rem; font-size: 1.1rem; }
+.strip { display: flex; gap: 18px; margin-top: 2.4rem; width: max-content; animation: slide 60s linear infinite; }
+.strip:hover { animation-play-state: paused; }
+.strip figure { margin: 0; width: 190px; flex: none; }
+.strip img { width: 190px; aspect-ratio: 9/16; object-fit: cover; border-radius: 20px; border: 4px solid var(--ink); display: block; }
+.strip figcaption { font: 700 .8rem var(--display); margin-top: .5rem; }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .strip, .ticker span { animation: none; } .strip { overflow-x: auto; width: auto; } }
+
+/* weeks */
+.weeks { padding-block: 5rem 3rem; }
+.weeks .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+.weeks .head p { max-width: 40ch; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 2.4rem; }
+.week { border: 3px solid var(--ink); border-radius: var(--r); padding: 1.8rem; display: flex; flex-direction: column; gap: 1rem; position: relative; overflow: hidden; }
+.week .num { font: 900 5.5rem/0.8 var(--display); position: absolute; right: 1.2rem; top: 1.2rem; opacity: .22; }
+.week .tag { font: 700 .75rem var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.week ol { margin: 0; padding-left: 1.3em; display: grid; gap: .3rem; }
+.week .res { margin-top: auto; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; padding: .8rem 1rem; font-weight: 500; }
+.week .res b { font-family: var(--display); font-size: .8rem; display: block; letter-spacing: .06em; margin-bottom: .2rem; }
+.w1 { background: var(--pink); } .w2 { background: var(--butter); } .w3 { background: var(--sky); } .w4 { background: var(--mint); }
+
+/* pipeline */
+.pipe { background: var(--ink); color: var(--paper); padding-block: 5rem; }
+.pipe h2 { color: var(--butter); }
+.pipe .sub { margin-top: 1rem; max-width: 50ch; opacity: .85; }
+.steps { list-style: none; margin: 2.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.steps li { background: #2e2050; border-radius: 22px; padding: 1.1rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.steps .n { font: 900 1.6rem var(--display); color: var(--pink); }
+.steps .t { font: 700 .95rem/1.2 var(--display); }
+.steps .m { margin-top: auto; font: 700 .8rem var(--display); color: var(--mint); font-variant-numeric: tabular-nums; }
+.total { margin-top: 1.6rem; font: 700 1.1rem var(--display); }
+.total span { color: var(--butter); }
+
+/* hooks lesson preview */
+.preview { padding-block: 5rem; }
+.preview .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: center; }
+.preview .shot { width: min(300px, 100%); aspect-ratio: 9/16; border-radius: 30px; border: 8px solid var(--ink); overflow: hidden; transform: rotate(-4deg); justify-self: center; box-shadow: 12px 12px 0 var(--butter); }
+.preview .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eyebrow { font: 700 .8rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--tomato); }
+.hooks { display: grid; gap: 12px; margin-top: 1.8rem; }
+.hook { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; align-items: center; border: 2.5px solid var(--ink); border-radius: 20px; padding: .9rem 1.1rem; background: #fff; }
+.hook b { font: 700 .9rem var(--display); }
+.hook q { font-weight: 500; }
+
+/* compare */
+.compare { background: var(--butter); padding-block: 5rem; }
+.tablebox { overflow-x: auto; margin-top: 2rem; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--r); overflow: hidden; }
+th, td { text-align: left; padding: 1rem 1.2rem; border-bottom: 2px solid rgba(31,18,54,.15); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+thead th { font: 700 .9rem var(--display); background: var(--ink); color: var(--paper); }
+thead th:last-child { background: var(--tomato); }
+td:first-child { font-weight: 700; }
+td:last-child { font-weight: 700; }
+
+/* faq */
+.faq { padding-block: 5rem; }
+.faq .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; }
+details { border: 3px solid var(--ink); border-radius: 22px; padding: 1.1rem 1.4rem; background: #fff; }
+details + details { margin-top: 12px; }
+summary { font: 700 1.05rem var(--display); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin-top: .8rem; color: var(--ink-soft); }
+
+/* final */
+.final { padding-block: 1rem 5rem; }
+.final .box { background: var(--tomato); color: var(--paper); border: 3px solid var(--ink); border-radius: 40px; padding: clamp(2rem, 6vw, 4.5rem); display: grid; grid-template-columns: 1.3fr .7fr; gap: 2rem; align-items: center; position: relative; overflow: hidden; }
+.final h2 { font-size: clamp(2rem, 5.4vw, 4rem); }
+.final p { margin-top: 1rem; font-size: 1.15rem; max-width: 40ch; }
+.final .btn { background: var(--paper); color: var(--ink); box-shadow: 0 6px 0 var(--ink); margin-top: 1.8rem; }
+.final .big { font: 900 clamp(5rem, 14vw, 10rem)/0.8 var(--display); color: var(--butter); text-align: center; -webkit-text-stroke: 3px var(--ink); }
+.final .big small { display: block; font-size: .18em; -webkit-text-stroke: 0; color: var(--paper); margin-top: .6em; letter-spacing: .05em; }
+/* work */
+.work { background: var(--ink); color: var(--paper); padding-block: 4.5rem; }
+.work h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); margin-top: .6rem; }
+.work .tag { display: inline-block; font: 700 .8rem var(--display); letter-spacing: .06em; text-transform: uppercase; background: var(--butter); color: var(--ink); padding: .4em .9em; border-radius: 999px; }
+.work .lead { margin-top: .7rem; font-size: 1.1rem; opacity: .8; max-width: 52ch; }
+.wgrid { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1.2rem; margin-top: 2.2rem; align-items: start; }
+.wcard { margin: 0; background: #2c1d4a; border: 3px solid var(--paper); border-radius: 26px; overflow: hidden; box-shadow: 0 8px 0 var(--tomato); }
+.wcard { position: relative; }
+.wm { position: absolute; top: .7rem; left: .7rem; font: 700 .68rem var(--display); letter-spacing: .04em; font-style: normal; color: #fff; background: rgba(31, 18, 54, .55); padding: .35em .7em; border-radius: 999px; pointer-events: none; user-select: none; }
+img, video { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.wcard video { display: block; width: 100%; background: #000; }
+.wcard.v video { aspect-ratio: 9 / 16; object-fit: cover; }
+.wcard.h video { aspect-ratio: 16 / 9; object-fit: cover; }
+.wcard figcaption { padding: .9rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+.wcard b { font: 700 1.05rem var(--display); }
+.wcard span { opacity: .75; font-size: .95rem; }
+@media (max-width: 920px) { .wgrid { grid-template-columns: 1fr 1fr; } .wcard.h { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .wgrid { grid-template-columns: 1fr; } }
+/* contacts */
+.contacts { padding-block: 1rem 5rem; }
+.contacts h2 { font-size: clamp(1.8rem, 4.4vw, 3rem); }
+.contacts .lead { margin-top: .6rem; font-size: 1.1rem; color: var(--ink-soft); max-width: 52ch; }
+.cgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.ccard { display: flex; flex-direction: column; gap: .4rem; text-decoration: none; color: var(--ink); border: 3px solid var(--ink); border-radius: 28px; padding: 1.4rem 1.3rem; box-shadow: 0 6px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.ccard:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 10px 0 var(--ink); }
+.ccard b { font: 900 1.35rem var(--display); }
+.ccard span { font-weight: 500; overflow-wrap: anywhere; }
+.ccard em { font-style: normal; margin-top: auto; padding-top: .8rem; font: 700 .9rem var(--display); }
+.neon { width: 68px; height: 68px; border-radius: 22px; background: var(--ink); border: 3px solid var(--ink); display: grid; place-items: center; margin-bottom: .6rem; box-shadow: inset 0 0 14px color-mix(in srgb, var(--neon) 35%, transparent), 0 0 0 0 var(--neon); transition: box-shadow .25s, transform .25s; }
+.neon svg { width: 38px; height: 38px; fill: none; stroke: var(--neon); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.5px var(--neon)) drop-shadow(0 0 5px var(--neon)) drop-shadow(0 0 12px var(--neon)); animation: glow 2.6s ease-in-out infinite; }
+.neon svg .f { fill: var(--neon); stroke: none; }
+.ccard:hover .neon { transform: scale(1.08) rotate(3deg); box-shadow: inset 0 0 18px color-mix(in srgb, var(--neon) 55%, transparent), 0 0 22px var(--neon); }
+@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .78; } 52% { opacity: 1; } 54% { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .neon svg { animation: none; } }
+.ccard.wa { --neon: #39ff88; } .ccard.tg { --neon: #3ad8ff; } .ccard.tt { --neon: #ff3df0; } .ccard.yt { --neon: #ff4545; }
+.ccard.wa { background: #8ee6a8; } .ccard.tt { background: var(--pink); } .ccard.yt { background: var(--butter); } .ccard.tg { background: #9fd4ff; }
+.final .btns { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.final .btns .btn { margin-top: 0; }
+.final .btn.wa { background: #8ee6a8; }
+@media (max-width: 920px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .cgrid { grid-template-columns: 1fr; } }
+footer { padding-block: 2rem 3rem; font-size: .9rem; color: var(--ink-soft); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+@media (max-width: 920px) {
+  .hero .wrap, .preview .wrap, .faq .wrap, .final .box { grid-template-columns: 1fr; }
+  .stage { min-height: 520px; max-width: 440px; width: 100%; justify-self: center; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav .links { display: none; }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .phone { width: 170px; } .phone.p2 { width: 196px; left: 26%; } .phone.p3 { right: 0; }
+  .stage { min-height: 430px; }
+  .sticker { width: 96px; height: 96px; font-size: .72rem; } .sticker.s2 { width: 84px; height: 84px; }
+  .hook { grid-template-columns: 1fr; gap: .3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><span>30 ДНЕЙ · 20 УРОКОВ · 4–5 ГОТОВЫХ СЕРИЙ · $0 НА ПРОГРАММЫ · ГОЛОС БЕЗ АКЦЕНТА · СЕРИЯ ЗА ОДИН ДЕНЬ · </span><span>30 ДНЕЙ · 20 УРОКОВ · 4–5 ГОТОВЫХ СЕРИЙ · $0 НА ПРОГРАММЫ · ГОЛОС БЕЗ АКЦЕНТА · СЕРИЯ ЗА ОДИН ДЕНЬ · </span></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>30</i> Сериал за 30 дней</a>
+  <div class="links"><a href="#reel">Примеры</a><a href="#work">Для брендов</a><a href="#weeks">Программа</a><a href="#pipe">Как это работает</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></div>
+  <a class="btn ghost" href="#contacts" data-wa="?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%20%D0%B7%D0%B0%2030%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB" target="_blank" rel="noopener noreferrer">Записаться</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Сними свой <span class="hl">сериал</span> за&nbsp;<em>30&nbsp;дней</em></h1>
+    <p class="lead">Вертикальный анимационный сериал для TikTok, Reels и Shorts. Сцены рисует код, который пишет ИИ. Озвучка — бесплатная нейросеть без акцента. Рисовать и программировать уметь не нужно.</p>
+    <div class="ctas">
+      <a class="btn" href="#contacts" data-wa="?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%20%D0%B7%D0%B0%2030%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB" target="_blank" rel="noopener noreferrer">Записаться в WhatsApp →</a>
+      <a class="btn ghost" href="#reel">Что получится</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>20</b> уроков</span>
+      <span class="chip"><b>1–2</b> часа в день</span>
+      <span class="chip"><b>$0</b> на программы</span>
+    </div>
+  </div>
+  <div class="stage" aria-label="Кадры из сериала «ДЕНЬ МИНУС 14»">
+    <div class="phone p1"><img src="img/gate.jpg" alt="Зомби бросается на ворота, надпись «БАМ!»"></div>
+    <div class="phone p2" id="cycler">
+      <img class="on" src="img/horde.jpg" alt="Толпа зомби идёт на героев, плашка «ОНИ ИДУТ!»">
+      <img src="img/tahmina.jpg" alt="Тахмина крупным планом">
+      <img src="img/crash.jpg" alt="Броневик пробивает ворота">
+      <img src="img/scheme.jpg" alt="Схема газогенератора, шаг 1">
+    </div>
+    <div class="phone p3"><img src="img/palych.jpg" alt="Палыч у забора"></div>
+    <div class="sticker s1">сделано этим способом</div>
+    <div class="sticker s2">хук с 1-го кадра</div>
+  </div>
+</div></header>
+
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 S 1320 60, 1440 30 L1440 60 L0 60 Z" fill="#b9a4ff"/></svg>
+<section class="reel" id="reel">
+  <div class="wrap">
+    <h2>Вот что получится</h2>
+    <p>Это настоящие кадры из сериала «ДЕНЬ МИНУС 14» — второй сезон сделан ровно тем конвейером, которому учит курс. Персонажи в полный рост, субтитры по словам, счётчик дней, тизер в конце.</p>
+  </div>
+  <div class="strip" aria-label="Кадры из серий">
+    <figure><img src="img/horde.jpg" alt=""><figcaption>Хук: толпа с 1-го кадра</figcaption></figure>
+    <figure><img src="img/bins.jpg" alt=""><figcaption>Герои в полный рост</figcaption></figure>
+    <figure><img src="img/lamps.jpg" alt=""><figcaption>Атмосфера и свет</figcaption></figure>
+    <figure><img src="img/tahmina.jpg" alt=""><figcaption>Реплика вторым голосом</figcaption></figure>
+    <figure><img src="img/crash.jpg" alt=""><figcaption>Пик напряжения</figcaption></figure>
+    <figure><img src="img/scheme.jpg" alt=""><figcaption>Польза: схема по шагам</figcaption></figure>
+    <figure><img src="img/gas.jpg" alt=""><figcaption>Поворот сюжета</figcaption></figure>
+    <figure><img src="img/lesson.jpg" alt=""><figcaption>Карточка-урок</figcaption></figure>
+    <figure><img src="img/fortress.jpg" alt=""><figcaption>Финал серии</figcaption></figure>
+    <figure><img src="img/horde.jpg" alt=""><figcaption>Хук: толпа с 1-го кадра</figcaption></figure>
+    <figure><img src="img/bins.jpg" alt=""><figcaption>Герои в полный рост</figcaption></figure>
+    <figure><img src="img/lamps.jpg" alt=""><figcaption>Атмосфера и свет</figcaption></figure>
+    <figure><img src="img/tahmina.jpg" alt=""><figcaption>Реплика вторым голосом</figcaption></figure>
+    <figure><img src="img/crash.jpg" alt=""><figcaption>Пик напряжения</figcaption></figure>
+    <figure><img src="img/scheme.jpg" alt=""><figcaption>Польза: схема по шагам</figcaption></figure>
+    <figure><img src="img/gas.jpg" alt=""><figcaption>Поворот сюжета</figcaption></figure>
+    <figure><img src="img/lesson.jpg" alt=""><figcaption>Карточка-урок</figcaption></figure>
+    <figure><img src="img/fortress.jpg" alt=""><figcaption>Финал серии</figcaption></figure>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 180 0, 360 60, 540 30 S 900 0, 1080 30 S 1320 60, 1440 30 L1440 60 L0 60 Z" fill="#b9a4ff"/></svg>
+
+<section class="work" id="work"><div class="wrap">
+  <span class="tag">Коммерческие проекты</span>
+  <h2>Работы для брендов</h2>
+  <p class="lead">Тот же подход, только для бизнеса: рекламные ролики для образовательного центра и мебельного магазина. Включите звук.</p>
+  <div class="wgrid">
+    <figure class="wcard v"><video src="work/newton-ent.mp4" poster="work/newton-ent.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none"></video><i class="wm" aria-hidden="true">© Амир · ДЕНЬ МИНУС 14</i><figcaption><b>Newton Kazakhstan</b><span>Мультфильм про подготовку к ЕНТ и гранты</span></figcaption></figure>
+    <figure class="wcard v"><video src="work/newton-space.mp4" poster="work/newton-space.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none"></video><i class="wm" aria-hidden="true">© Амир · ДЕНЬ МИНУС 14</i><figcaption><b>Newton Kazakhstan</b><span>Ролик-экскурсия по учебному центру</span></figcaption></figure>
+    <figure class="wcard h"><video src="work/divan24-chair.mp4" poster="work/divan24-chair.jpg" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none"></video><i class="wm" aria-hidden="true">© Амир · ДЕНЬ МИНУС 14</i><figcaption><b>divan24</b><span>3D-история для кресла Sihoo Doro S300</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="weeks" id="weeks"><div class="wrap">
+  <div class="head">
+    <h2>Четыре недели,<br>четыре вкуса</h2>
+    <p>Каждая неделя заканчивается осязаемым результатом. К концу месяца — сезон из 4–5 серий и конвейер, который выдаёт новую серию за день.</p>
+  </div>
+  <div class="grid">
+    <article class="week w1"><span class="num">1</span><span class="tag">Неделя 1</span><h3>Идея и сценарий</h3>
+      <ol><li>Как устроен вертикальный сериал</li><li>Идея, мир, логлайн</li><li>Удержание: хук, темп, тизер</li><li>Сценарий по сценам</li><li>Сценарий вместе с ИИ</li></ol>
+      <div class="res"><b>РЕЗУЛЬТАТ</b>Логлайн, герои, 10 тем и сценарии двух серий</div></article>
+    <article class="week w2"><span class="num">2</span><span class="tag">Неделя 2</span><h3>Движок и сцены</h3>
+      <ol><li>Установка и первая сцена</li><li>Сценарий как данные</li><li>Персонажи в полный рост</li><li>Сцены и лист кадров</li><li>Атмосфера, субтитры, счётчик</li></ol>
+      <div class="res"><b>РЕЗУЛЬТАТ</b>Серия 1 играет в браузере — пока без звука</div></article>
+    <article class="week w3"><span class="num">3</span><span class="tag">Неделя 3</span><h3>Голос, звук, сборка</h3>
+      <ol><li>Выбор голоса без акцента</li><li>Озвучка с автопроверкой</li><li>Второй голос и ударения</li><li>Звуки и музыка</li><li>Сборка MP4 ровно 30 к/с</li></ol>
+      <div class="res"><b>РЕЗУЛЬТАТ</b>Готовая серия 1 в MP4</div></article>
+    <article class="week w4"><span class="num">4</span><span class="tag">Неделя 4</span><h3>Конвейер и публикация</h3>
+      <ol><li>Серия за один день</li><li>Публикация и расписание</li><li>Читаем график удержания</li><li>Рост и деньги</li><li>Выпускной проект</li></ol>
+      <div class="res"><b>РЕЗУЛЬТАТ</b>Сезон опубликован, план на месяц</div></article>
+  </div>
+</div></section>
+
+<section class="pipe" id="pipe"><div class="wrap">
+  <h2>Серия за один день</h2>
+  <p class="sub">Когда движок готов, новая серия — это семь шагов по чек-листу. Так сделаны серии 3–5 второго сезона «ДЕНЬ МИНУС 14».</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t">Сценарий с ИИ</span><span class="m">30–45 мин</span></li>
+    <li><span class="n">2</span><span class="t">Новые сцены</span><span class="m">1,5–2,5 ч</span></li>
+    <li><span class="n">3</span><span class="t">Звуки по сценам</span><span class="m">20 мин</span></li>
+    <li><span class="n">4</span><span class="t">Озвучка с проверкой</span><span class="m">5 мин</span></li>
+    <li><span class="n">5</span><span class="t">Лист кадров</span><span class="m">20–30 мин</span></li>
+    <li><span class="n">6</span><span class="t">Сборка MP4</span><span class="m">5–10 мин</span></li>
+    <li><span class="n">7</span><span class="t">Просмотр на телефоне</span><span class="m">15 мин</span></li>
+  </ol>
+  <p class="total">Итого: <span>4–5 часов</span> на готовую серию</p>
+</div></section>
+
+<section class="preview"><div class="wrap">
+  <div class="shot"><img src="img/horde.jpg" alt="Первый кадр серии «Побег»: толпа зомби и плашка «ОНИ ИДУТ!»"></div>
+  <div>
+    <span class="eyebrow">Кусочек урока 3</span>
+    <h2 style="margin-top:.6rem">Четыре хука, которые держат первые 3 секунды</h2>
+    <div class="hooks">
+      <div class="hook"><b>Угроза в кадре</b><q>Двести метров до машины. Сотни зомби.</q></div>
+      <div class="hook"><b>Неожиданный факт</b><q>На заправке нас встретили не зомби.</q></div>
+      <div class="hook"><b>Вопрос без ответа</b><q>Гараж инкассаторов. А внутри — глаза.</q></div>
+      <div class="hook"><b>Результат вперёд</b><q>Наша машина теперь ездит на дровах.</q></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="compare"><div class="wrap">
+  <h2>Почему не студия анимации</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th></th><th>Классическая анимация</th><th>Этот курс</th></tr></thead>
+    <tbody>
+      <tr><td>Навыки</td><td>Рисование, монтаж, звук</td><td>Описать сцену словами</td></tr>
+      <tr><td>Время на серию</td><td>Дни и недели</td><td>Один день</td></tr>
+      <tr><td>Программы</td><td>Платные подписки</td><td>$0 — всё бесплатное</td></tr>
+      <tr><td>Озвучка</td><td>Диктор или студия</td><td>Нейросеть без акцента, проверка каждого слова</td></tr>
+      <tr><td>Компьютер</td><td>Мощная видеокарта</td><td>Обычный ноутбук</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <h2>Вопросы</h2>
+  <div>
+    <details open><summary>Нужно уметь программировать?</summary><p>Нет. Код пишет ИИ-ассистент, а вы описываете сцену словами и проверяете результат на листе кадров. В каждом уроке есть готовый запрос, который можно скопировать.</p></details>
+    <details><summary>Какой нужен компьютер?</summary><p>Обычный ноутбук без видеокарты. Озвучка серии занимает пару минут, сборка видео — 5–10 минут.</p></details>
+    <details><summary>Можно ли монетизировать такие ролики?</summary><p>Да, если все голоса, музыка и звуки под лицензиями с коммерческим использованием. В курсе есть таблица лицензий для каждого инструмента. Сюжет и персонажи — ваши собственные.</p></details>
+    <details><summary>Сколько времени в день?</summary><p>1–2 часа в будни. Выходные — на домашнее задание и отдых.</p></details>
+    <details><summary>А если голос ставит неправильные ударения?</summary><p>Урок 13 целиком про это: знак ударения, другое написание только для озвучки или синоним. Субтитры при этом остаются правильными.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap"><div class="box">
+  <div>
+    <h2>Первая серия — уже на 15-й день</h2>
+    <p>А к концу месяца — сезон, конвейер и план. Напишите в WhatsApp — расскажу про курс и запишу.</p>
+    <div class="btns">
+      <a class="btn wa" href="#contacts" data-wa="?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%20%D0%B7%D0%B0%2030%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB" target="_blank" rel="noopener noreferrer">Записаться в WhatsApp →</a>
+      <a class="btn" href="#weeks">Смотреть программу</a>
+    </div>
+  </div>
+  <div class="big">30<small>ДНЕЙ ДО СЕЗОНА</small></div>
+</div></div></section>
+
+<section class="contacts" id="contacts"><div class="wrap">
+  <h2>Связаться с Амиром</h2>
+  <p class="lead">Вопросы по курсу и запись — в WhatsApp или Telegram. Новые серии «ДЕНЬ МИНУС 14» выходят в TikTok и на YouTube.</p>
+  <div class="cgrid">
+    <a class="ccard wa" href="#contacts" data-wa="" target="_blank" rel="noopener noreferrer"><i class="neon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.4-4.1A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 7.8c-.6.4-1 1-.9 1.8.4 2.6 2.7 5 5.3 5.4.8.1 1.4-.3 1.8-.9l-1.8-1.1-1 .7c-1.1-.5-2-1.4-2.5-2.5l.7-1z"/></svg></i><b>WhatsApp</b><span data-ph>Написать в чат</span><em>Написать →</em></a>
+    <a class="ccard tg" href="https://t.me/skskkd223" target="_blank" rel="noopener noreferrer"><i class="neon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 3.5L2.5 11l6.3 2.3L11 20l3.4-4.2 4.6 3.6z"/><path d="M8.8 13.3L21.5 3.5"/></svg></i><b>Telegram</b><span>@skskkd223</span><em>Написать →</em></a>
+    <a class="ccard tt" href="https://vt.tiktok.com/ZSsrCA8GC/" target="_blank" rel="noopener noreferrer"><i class="neon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 3v11.8a3.6 3.6 0 1 1-3.6-3.6"/><path d="M13.5 3c.4 2.6 2.4 4.6 5 4.8"/></svg></i><b>TikTok</b><span>Серии сериала</span><em>Смотреть →</em></a>
+    <a class="ccard yt" href="https://www.youtube.com/@den_minus_14" target="_blank" rel="noopener noreferrer"><i class="neon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.2" y="5" width="19.6" height="14" rx="4.5"/><path class="f" d="M10 8.8v6.4l5.4-3.2z"/></svg></i><b>YouTube</b><span>@den_minus_14</span><em>Смотреть →</em></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Сериал за 30 дней · на примере «ДЕНЬ МИНУС 14»</span>
+  <span>Music in the series: «The Pit» by Kevin MacLeod (incompetech.com), CC BY 4.0</span>
+</div></footer>
+
+<script>
+(function () {
+  // номер собирается только в браузере: в коде страницы его целиком нет, спам-боты его не найдут
+  var p = ['7', '707', '299', '39', '38'], wa = 'https://wa.me/' + p.join('');
+  document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa + a.getAttribute('data-wa'); });
+  document.querySelectorAll('[data-ph]').forEach(function (s) { s.textContent = '8 ' + p.slice(1).join(' '); });
+  // без меню «Сохранить как» и перетаскивания для картинок и видео
+  document.addEventListener('contextmenu', function (e) { if (e.target.closest('img, video, .phone, .wcard')) e.preventDefault(); });
+  document.addEventListener('dragstart', function (e) { if (e.target.closest('img, video')) e.preventDefault(); });
+})();
+(function () {
+  var imgs = document.querySelectorAll('#cycler img'), i = 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 2200);
+})();
+</script>
+</body>
+</html>
